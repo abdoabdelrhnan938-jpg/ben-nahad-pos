@@ -3624,7 +3624,7 @@
           <button class="btn-gold" style="flex:1;min-width:140px;padding:11px" onclick="exportBackup()">تصدير نسخة JSON</button>
           <label class="btn-outline" style="flex:1;min-width:140px;padding:11px;cursor:pointer">
             استيراد ملف JSON
-            <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+            <input type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importBackup(event)" />
           </label>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
@@ -3860,7 +3860,12 @@
 
     function saveState() {
       _custCache = null;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('saveState failed:', e);
+        showToast('تنبيه: تعذر حفظ البيانات في ذاكرة الجهاز (المساحة ممتلئة)');
+      }
     }
 
     function fmtMoney(n) {
@@ -5846,9 +5851,63 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
+      reader.onerror = () => {
+        showToast('تعذر قراءة الملف من الجهاز');
+        e.target.value = '';
+      };
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
+          const raw = String(reader.result || '').replace(/^\uFEFF/, '');
+          const parsed = JSON.parse(raw);
+          const isNativeBackup = parsed && typeof parsed === 'object' &&
+            parsed.app !== 'customer-manager' &&
+            !Array.isArray(parsed.delivery) &&
+            (
+              Array.isArray(parsed.invoices) ||
+              (Array.isArray(parsed.products) && Array.isArray(parsed.addons)) ||
+              (parsed.settings && typeof parsed.settings === 'object' && (parsed.settings.brand || parsed.settings.paperWidth != null || parsed.nextInvoiceId != null))
+            );
+          if (isNativeBackup) {
+            const defaults = getDefaultState();
+            const safeNext = Math.max(
+              Number(parsed.nextInvoiceId) || 1,
+              (Array.isArray(parsed.invoices) && parsed.invoices.length
+                ? Math.max(...parsed.invoices.map(iv => Number(iv && iv.id) || 0)) + 1
+                : 1)
+            );
+            state = {
+              settings: Object.assign({}, defaults.settings, (parsed.settings && typeof parsed.settings === 'object') ? parsed.settings : {}),
+              nextInvoiceId: safeNext,
+              products: Array.isArray(parsed.products) ? parsed.products : defaults.products,
+              addons: Array.isArray(parsed.addons) ? parsed.addons : defaults.addons,
+              zones: Array.isArray(parsed.zones) ? parsed.zones : [],
+              customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+              invoices: Array.isArray(parsed.invoices) ? parsed.invoices : []
+            };
+            state.settings.lastOp = `تم استيراد نسخة احتياطية كاملة (${state.customers.length} عميل، ${state.products.length} صنف، ${state.zones.length} منطقة، ${state.invoices.length} فاتورة) - ${new Date().toLocaleString('ar-EG')}`;
+            saveState();
+            applyThemeAndBrand();
+            renderOrders();
+            if (typeof renderSavedInvoices === 'function') renderSavedInvoices();
+            if (typeof renderInventory === 'function') renderInventory();
+            renderBackup();
+            showToast('تم استيراد النسخة الاحتياطية بنجاح');
+            openModal(`
+              <div class="modal-head">
+                <div class="modal-title">✅ تم استيراد النسخة الاحتياطية بنجاح</div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+              </div>
+              <div class="modal-summary" style="display:grid;gap:8px;margin-bottom:14px;font-size:14px">
+                <div style="display:flex;justify-content:space-between"><span>العملاء</span><b>${state.customers.length.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>الأصناف</span><b>${state.products.length.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>الإضافات</span><b>${state.addons.length.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>مناطق التوصيل</span><b>${state.zones.length.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>الفواتير المحفوظة</span><b>${state.invoices.length.toLocaleString('ar-EG')}</b></div>
+              </div>
+              <button class="primary-btn" style="width:100%" onclick="closeModal()">تم</button>
+            `);
+            return;
+          }
           if (parsed && Array.isArray(parsed.zones) && !Array.isArray(parsed.customers) && !Array.isArray(parsed.products) && !Array.isArray(parsed.invoices)) {
             const zList = parseZonesPayload(parsed);
             if (!zList.length) { showToast('لم يتم العثور على مناطق صالحة في الملف'); return; }
