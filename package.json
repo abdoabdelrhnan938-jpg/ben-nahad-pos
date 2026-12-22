@@ -1,0 +1,16 @@
+{
+  "name": "ben-nahad-pos",
+  "version": "1.0.0",
+  "description": "بن نهاد مشتهى — تطبيق طلبات وفواتير الدليفري",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

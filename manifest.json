@@ -1,0 +1,10 @@
+{
+  "name": "بن نهاد مشتهى — دليفري POS",
+  "short_name": "بن نهاد",
+  "dir": "rtl",
+  "lang": "ar",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2e5d5",
+  "theme_color": "#5a3620"
+}
