@@ -4918,7 +4918,8 @@
           discount: discAmt,
           deliveryFee: fee,
           delivery: fee,
-          total: Math.max(0, +(st.subtotal - discAmt + fee).toFixed(2))
+          total: Math.max(0, +(st.subtotal - discAmt + fee).toFixed(2)),
+          _unsaved: true
         };
         openReceiptModal(tempInv);
       } else if (mode === 'whatsapp') {
@@ -5174,15 +5175,18 @@
           });
         }
         if (best && bestScore >= 30) {
-          const g = grams || getProductGrams(best.id);
+          const g = grams || globalGrams || 500;
+          const isOff = selectedCat === 'عروض' && getOfferDiscountPerKg() > 0;
+          const effPk = isOff ? getEffPricePerKg(best) : best.pricePerKg;
           cart.push({
             id: 'ci_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             productId: best.id,
-            name: best.name,
+            name: isOff ? best.name + ' (عرض)' : best.name,
             roast: best.roast || '',
             grams: g,
             weightLabel: weightLabel(g),
-            basePrice: +(best.pricePerKg * g / 1000).toFixed(2),
+            basePrice: +(effPk * g / 1000).toFixed(2),
+            isOffer: isOff,
             addons: [],
             qty: 1,
             isCustom: false
@@ -5257,6 +5261,13 @@
             <div style="font-size:11px;color:var(--text-muted);margin-top:2px">اختر إضافة أو أكثر وحدد الجرام لكل إضافة — يُحسب السعر تلقائيًا من سعر الكيلو</div>
           </div>
           <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div style="margin-bottom:10px;padding:8px 10px;border-radius:12px;background:rgba(161,93,27,0.06);border:1px solid #DFCFB8">
+          <div style="font-size:11.5px;font-weight:800;margin-bottom:6px">وزن البن (جرام):</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
+            ${[125,250,500,750,1000].map(wg => `<button type="button" class="pill ${g === wg ? 'active' : ''}" style="padding:4px 9px;font-size:11px" onclick="modalAddonGrams=${wg};renderAddonsModalContent()">${weightLabel(wg)}</button>`).join('')}
+            <input type="number" min="1" step="5" value="${g}" style="width:70px;height:28px;border-radius:8px;border:1px solid #DFCFB8;padding:0 6px;font-size:11.5px;text-align:center" onchange="modalAddonGrams=Math.max(1,Math.round(Number(this.value)||125));renderAddonsModalContent()" />
+          </div>
         </div>
         <div id="addonOptsWrap">
           ${state.addons.length ? state.addons.map(a => {
@@ -5757,8 +5768,11 @@
 
     /* -------- INVOICE TAB -------- */
     function setPayment(m) {
-      paymentMethod = m;
-      document.querySelectorAll('.pay-btn').forEach(b => b.classList.toggle('active', b.dataset.pay === m));
+      paymentMethod = m || 'cash';
+      document.querySelectorAll('.pay-btn').forEach(b => b.classList.toggle('active', b.dataset.pay === paymentMethod));
+      const labels = { cash: 'نقدًا', instapay: 'انستاباي', vodafone: 'فودافون' };
+      const btnSpan = document.querySelector('.cb-btn.cash span');
+      if (btnSpan) btnSpan.textContent = labels[paymentMethod] || 'نقدًا';
     }
 
     function renderInvoice() {
@@ -5803,7 +5817,7 @@
 
       document.getElementById('coTotalsBox').innerHTML = `
         <div class="tot-row"><span>إجمالي الأصناف</span><strong>${fmtMoney(st.subtotal)} ج</strong></div>
-        <div class="tot-row"><span>الوزن المحسوب للخصم</span><strong>${fmtMoney(st.kg)} كجم</strong></div>
+        <div class="tot-row"><span>إجمالي الوزن</span><strong>${fmtMoney(st.kg)} كجم</strong></div>
         <div class="tot-row"><span>الخصم (${fmtMoney(discPct)}%)</span><strong>-${fmtMoney(discAmt)} ج</strong></div>
         <div class="tot-row"><span>رسوم التوصيل</span><strong>${fmtMoney(fee)} ج</strong></div>
         <div class="tot-row grand"><span>الإجمالي المطلوب</span><span>${fmtMoney(grand)} ج</span></div>
@@ -5857,7 +5871,14 @@
       // Upsert customer into directory with latest order
       if (phone || name !== 'عميل دليفري') {
         const np = normPhone(phone);
-        const idx = state.customers.findIndex(c => np && normPhone(c.phone) === np);
+        const tail10 = np.length >= 10 ? np.slice(-10) : np;
+        const idx = !np ? -1 : state.customers.findIndex(c => {
+          const p1 = normPhone(c.phone);
+          const p2 = normPhone(c.phone2);
+          const m1 = p1 && (p1 === np || (np.length >= 10 && p1.length >= 10 && p1.slice(-10) === tail10));
+          const m2 = p2 && (p2 === np || (np.length >= 10 && p2.length >= 10 && p2.slice(-10) === tail10));
+          return m1 || m2;
+        });
         const rec = {
           id: idx >= 0 ? state.customers[idx].id : ('c_' + Date.now()),
           name, phone, phone2: idx >= 0 ? (state.customers[idx].phone2 || '') : '',
@@ -5867,13 +5888,16 @@
       }
 
       cart = [];
+      _lastAutoFilledCustId = null;
       saveState();
+      clearCheckoutForm();
+      if (typeof setPayment === 'function') setPayment('cash');
+      if (typeof clearDraft === 'function') clearDraft();
       if (typeof syncProductCartBadges === 'function') syncProductCartBadges();
       else renderProductsGrid();
       syncStickyCart();
       renderInvoice();
       renderLiveInvoiceCard();
-      if (typeof saveDraft === 'function') saveDraft();
       openReceiptModal(inv);
       showToast(`تم حفظ الفاتورة رقم #${inv.id}`);
     }
@@ -6065,6 +6089,7 @@
           <div class="modal-title">الإيصال والطباعة الحرارية</div>
           <button class="modal-close" onclick="closeModal()">×</button>
         </div>
+        ${inv._unsaved ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:#fff3cd;border:1px solid #e6c675;color:#664500;font-size:11.5px;font-weight:800;margin-bottom:8px"><span>معاينة قبل الحفظ (لسه مش متسجلة)</span><button type="button" style="background:#3E2412;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;white-space:nowrap" onclick="closeModal();saveAndIssueInvoice();">حفظ الآن</button></div>` : ''}
         <div class="paper-toggle">
           <button id="pwBtn80" class="${pw === '80' ? 'active' : ''}" onclick="setReceiptWidth('80')">طباعة 80mm</button>
           <button id="pwBtn50" class="${pw === '50' ? 'active' : ''}" onclick="setReceiptWidth('50')">طباعة 50mm</button>
@@ -6145,8 +6170,9 @@
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn-gold" style="flex:1;min-width:95px;padding:9px" onclick="applyPaperWidth(state.settings.paperWidth);setTimeout(()=>window.print(),80)">طباعة</button>
-          <button class="btn-outline" style="flex:1;min-width:95px;padding:9px" onclick="printRawBT()">RawBT</button>
-          <button class="btn-outline" style="flex:1;min-width:95px;padding:9px" onclick="printBluetoothDirect()">بلوتوث مباشر</button>
+          <button class="btn-outline" style="flex:1;min-width:110px;padding:9px" onclick="printRawBT()">RawBT (بلوتوث/USB)</button>
+          <button class="btn-outline" style="flex:1;min-width:85px;padding:9px" onclick="printUsbPrinter()">USB مباشر</button>
+          <button class="btn-outline" style="flex:1;min-width:85px;padding:9px" onclick="printBluetoothDirect()">بلوتوث مباشر</button>
           <button class="btn-outline" style="flex:1;min-width:85px;padding:9px" onclick="copyReceipt()">نسخ</button>
           <button class="btn-outline" style="flex:1;min-width:85px;padding:9px" onclick="shareReceipt()">مشاركة</button>
           <button class="btn-outline" style="flex:1;min-width:95px;padding:9px" onclick="sendWhatsApp(lastReceiptInv)">واتساب</button>
@@ -6737,6 +6763,37 @@
       reader.readAsText(file, 'utf-8');
     }
 
+    function confirmApplyNativeBackup() {
+      const parsed = window._pendingNativeBackup;
+      window._pendingNativeBackup = null;
+      if (!parsed) { closeModal(); return; }
+      const defaults = getDefaultState();
+      const safeNext = Math.max(
+        Number(parsed.nextInvoiceId) || 1,
+        (Array.isArray(parsed.invoices) && parsed.invoices.length
+          ? Math.max(...parsed.invoices.map(iv => Number(iv && iv.id) || 0)) + 1
+          : 1)
+      );
+      state = {
+        settings: Object.assign({}, defaults.settings, (parsed.settings && typeof parsed.settings === 'object') ? parsed.settings : {}),
+        nextInvoiceId: safeNext,
+        products: Array.isArray(parsed.products) ? parsed.products : defaults.products,
+        addons: Array.isArray(parsed.addons) ? parsed.addons : defaults.addons,
+        zones: Array.isArray(parsed.zones) ? parsed.zones : [],
+        customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+        invoices: Array.isArray(parsed.invoices) ? parsed.invoices : []
+      };
+      state.settings.lastOp = `تم استيراد نسخة احتياطية كاملة (${state.customers.length} عميل، ${state.products.length} صنف، ${state.zones.length} منطقة، ${state.invoices.length} فاتورة) - ${new Date().toLocaleString('ar-EG')}`;
+      saveState();
+      applyThemeAndBrand();
+      renderOrders();
+      if (typeof renderSavedInvoices === 'function') renderSavedInvoices();
+      if (typeof renderInventory === 'function') renderInventory();
+      renderBackup();
+      closeModal();
+      showToast('تم استيراد النسخة الاحتياطية بنجاح');
+    }
+
     function applyBackupRawText(rawText) {
         const e = { target: { value: '' } };
         try {
@@ -6751,43 +6808,29 @@
               (parsed.settings && typeof parsed.settings === 'object' && (parsed.settings.brand || parsed.settings.paperWidth != null || parsed.nextInvoiceId != null))
             );
           if (isNativeBackup) {
-            const defaults = getDefaultState();
-            const safeNext = Math.max(
-              Number(parsed.nextInvoiceId) || 1,
-              (Array.isArray(parsed.invoices) && parsed.invoices.length
-                ? Math.max(...parsed.invoices.map(iv => Number(iv && iv.id) || 0)) + 1
-                : 1)
-            );
-            state = {
-              settings: Object.assign({}, defaults.settings, (parsed.settings && typeof parsed.settings === 'object') ? parsed.settings : {}),
-              nextInvoiceId: safeNext,
-              products: Array.isArray(parsed.products) ? parsed.products : defaults.products,
-              addons: Array.isArray(parsed.addons) ? parsed.addons : defaults.addons,
-              zones: Array.isArray(parsed.zones) ? parsed.zones : [],
-              customers: Array.isArray(parsed.customers) ? parsed.customers : [],
-              invoices: Array.isArray(parsed.invoices) ? parsed.invoices : []
-            };
-            state.settings.lastOp = `تم استيراد نسخة احتياطية كاملة (${state.customers.length} عميل، ${state.products.length} صنف، ${state.zones.length} منطقة، ${state.invoices.length} فاتورة) - ${new Date().toLocaleString('ar-EG')}`;
-            saveState();
-            applyThemeAndBrand();
-            renderOrders();
-            if (typeof renderSavedInvoices === 'function') renderSavedInvoices();
-            if (typeof renderInventory === 'function') renderInventory();
-            renderBackup();
-            showToast('تم استيراد النسخة الاحتياطية بنجاح');
+            window._pendingNativeBackup = parsed;
+            const nCust = Array.isArray(parsed.customers) ? parsed.customers.length : 0;
+            const nProd = Array.isArray(parsed.products) ? parsed.products.length : 0;
+            const nAdd = Array.isArray(parsed.addons) ? parsed.addons.length : 0;
+            const nZone = Array.isArray(parsed.zones) ? parsed.zones.length : 0;
+            const nInv = Array.isArray(parsed.invoices) ? parsed.invoices.length : 0;
             openModal(`
               <div class="modal-head">
-                <div class="modal-title">✅ تم استيراد النسخة الاحتياطية بنجاح</div>
-                <button class="modal-close" onclick="closeModal()">×</button>
+                <div class="modal-title">تأكيد استبدال البيانات بالنسخة الاحتياطية</div>
+                <button type="button" class="modal-close" onclick="window._pendingNativeBackup=null;closeModal()">×</button>
               </div>
-              <div class="modal-summary" style="display:grid;gap:8px;margin-bottom:14px;font-size:14px">
-                <div style="display:flex;justify-content:space-between"><span>العملاء</span><b>${state.customers.length.toLocaleString('ar-EG')}</b></div>
-                <div style="display:flex;justify-content:space-between"><span>الأصناف</span><b>${state.products.length.toLocaleString('ar-EG')}</b></div>
-                <div style="display:flex;justify-content:space-between"><span>الإضافات</span><b>${state.addons.length.toLocaleString('ar-EG')}</b></div>
-                <div style="display:flex;justify-content:space-between"><span>مناطق التوصيل</span><b>${state.zones.length.toLocaleString('ar-EG')}</b></div>
-                <div style="display:flex;justify-content:space-between"><span>الفواتير المحفوظة</span><b>${state.invoices.length.toLocaleString('ar-EG')}</b></div>
+              <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px">سيتم استبدال البيانات الحالية بمحتوى الملف التالي:</p>
+              <div class="modal-summary" style="display:grid;gap:7px;margin-bottom:14px;font-size:13.5px">
+                <div style="display:flex;justify-content:space-between"><span>العملاء</span><b>${nCust.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>الأصناف</span><b>${nProd.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>الإضافات</span><b>${nAdd.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>مناطق التوصيل</span><b>${nZone.toLocaleString('ar-EG')}</b></div>
+                <div style="display:flex;justify-content:space-between"><span>الفواتير المحفوظة</span><b>${nInv.toLocaleString('ar-EG')}</b></div>
               </div>
-              <button class="primary-btn" style="width:100%" onclick="closeModal()">تم</button>
+              <div style="display:flex;gap:8px">
+                <button type="button" class="btn-outline" style="flex:1;padding:10px" onclick="window._pendingNativeBackup=null;closeModal()">إلغاء</button>
+                <button type="button" class="btn-gold" style="flex:1;padding:10px" onclick="confirmApplyNativeBackup()">تأكيد الاستيراد</button>
+              </div>
             `);
             return;
           }
@@ -7435,24 +7478,87 @@
       return new Uint8Array(out);
     }
 
-    function printRawBT() {
+    async function printRawBT() {
       if (!lastReceiptInv) return;
       try {
+        if (document.fonts && document.fonts.ready) {
+          try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]); } catch (e) {}
+        }
+        if (document.fonts && document.fonts.ready) {
+          try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]); } catch (e) {}
+        }
         const bytes = canvasToEscPos(renderReceiptCanvas(lastReceiptInv));
         let bin = '';
         for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        const b64 = btoa(bin);
+        const intentUrl = 'intent:base64,' + b64 + '#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;';
+        const schemeUrl = 'rawbt:base64,' + b64;
+        const isCap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+        const targetUrl = isCap ? intentUrl : intentUrl;
         const a = document.createElement('a');
-        a.href = 'intent:base64,' + btoa(bin) + '#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;';
-        document.body.appendChild(a); a.click(); a.remove();
+        a.href = targetUrl;
+        a.target = '_system';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (isCap) {
+          setTimeout(() => { try { window.location.href = schemeUrl; } catch (e) {} }, 180);
+        }
         showToast('جارٍ فتح تطبيق RawBT للطباعة...');
-      } catch (e) { showToast('تعذر تجهيز RawBT'); }
+      } catch (e) {
+        console.error('RawBT error:', e);
+        showToast('تعذر تجهيز RawBT — تأكد إن تطبيق RawBT مثبت');
+      }
+    }
+
+
+    async function printUsbPrinter() {
+      if (!lastReceiptInv) return;
+      // On desktop Chrome / supported browsers, try WebUSB direct ESC/POS printing first
+      if (navigator.usb && typeof navigator.usb.requestDevice === 'function') {
+        try {
+          if (document.fonts && document.fonts.ready) {
+            try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]); } catch (e) {}
+          }
+          const dev = await navigator.usb.requestDevice({ filters: [] });
+          await dev.open();
+          if (dev.configuration === null) await dev.selectConfiguration(1);
+          const iface = dev.configuration.interfaces.find(i => i.alternates[0].endpoints.some(ep => ep.direction === 'out')) || dev.configuration.interfaces[0];
+          await dev.claimInterface(iface.interfaceNumber);
+          const outEp = iface.alternates[0].endpoints.find(ep => ep.direction === 'out');
+          if (!outEp) throw new Error('no-out-ep');
+          const bytes = canvasToEscPos(renderReceiptCanvas(lastReceiptInv));
+          await dev.transferOut(outEp.endpointNumber, bytes);
+          try { await dev.close(); } catch (e) {}
+          showToast('تم إرسال الفاتورة لطابعة USB بنجاح');
+          return;
+        } catch (e) {
+          console.warn('WebUSB fallback to RawBT:', e);
+        }
+      }
+      // On Android APK / phones without WebUSB, print via RawBT USB-OTG seamlessly
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">توصيل طابعة USB بالموبايل</div>
+          <button type="button" class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div style="font-size:13px;line-height:1.75;margin-bottom:12px">
+          <div>1. وصّل الطابعة بالموبايل عن طريق وصلة <b>USB OTG</b>.</div>
+          <div>2. افتح تطبيق <b>RawBT</b> ← <b>الإعدادات</b> ← نوع الاتصال: اختار <b>USB</b> واختار طابعتك.</div>
+          <div>3. ارجع واضغط الزرار بالأسفل للطباعة فورًا.</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn-outline" style="flex:1;padding:10px" onclick="openReceiptModal(lastReceiptInv)">رجوع</button>
+          <button type="button" class="btn-gold" style="flex:1;padding:10px" onclick="closeModal();printRawBT()">طباعة عبر RawBT (USB)</button>
+        </div>
+      `);
     }
 
     const BT_SERVICES = ['000018f0-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455'];
     let _btChar = null;
     async function printBluetoothDirect() {
       if (!lastReceiptInv) return;
-      if (!navigator.bluetooth) { showToast('المتصفح لا يدعم البلوتوث المباشر — استخدم RawBT أو طباعة'); return; }
+      if (!navigator.bluetooth) { showToast('تطبيق الأندرويد يطبع بالبلوتوث عبر RawBT — اضغط زرار RawBT'); return; }
       try {
         if (!_btChar) {
           const dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BT_SERVICES });
@@ -7639,9 +7745,9 @@
           </div>
         </div>
         <div id="extPayRow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px">
-          <button type="button" class="pay-btn ${extPay === 'نقدًا' ? 'active' : ''}" data-pay="نقدًا" onclick="setExtPay('نقدًا')">نقدًا</button>
-          <button type="button" class="pay-btn ${extPay === 'انستاباي' ? 'active' : ''}" data-pay="انستاباي" onclick="setExtPay('انستاباي')">انستاباي</button>
-          <button type="button" class="pay-btn ${extPay === 'فودافون كاش' ? 'active' : ''}" data-pay="فودافون كاش" onclick="setExtPay('فودافون كاش')">فودافون كاش</button>
+          <button type="button" class="pay-btn ${(extPay === 'cash' || extPay === 'نقدًا') ? 'active' : ''}" data-pay="cash" onclick="setExtPay('cash')">نقدًا</button>
+          <button type="button" class="pay-btn ${(extPay === 'instapay' || extPay === 'انستاباي') ? 'active' : ''}" data-pay="instapay" onclick="setExtPay('instapay')">انستاباي</button>
+          <button type="button" class="pay-btn ${(extPay === 'vodafone' || extPay === 'فودافون كاش') ? 'active' : ''}" data-pay="vodafone" onclick="setExtPay('vodafone')">فودافون كاش</button>
         </div>
         <button type="button" class="btn-gold" style="width:100%;padding:11px;font-weight:900" onclick="issueExternalInvoice()">إصدار الفاتورة الخارجية والإيصال</button>
       `);
@@ -7662,6 +7768,7 @@
           grams: 0,
           basePrice: price,
           unitTotal: price,
+          lineTotal: +(price * qty).toFixed(2),
           addons: [],
           isCustom: true
         };
@@ -7683,7 +7790,7 @@
         phone: extPhone,
         address: (document.getElementById('extCustAddr')?.value || '').trim(),
         zone: '',
-        payment: extPay || 'cash',
+        payment: mapPaymentMethod(extPay) || 'cash',
         items,
         subtotal,
         discount: 0,
