@@ -13,12 +13,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare www folder
-        run: |
-          mkdir -p www
-          cp index.html www/index.html
-          if [ -f manifest.json ]; then cp manifest.json www/manifest.json; fi
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,6 +24,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Prepare web folder
+        run: |
+          mkdir -p www
+          if [ -f "index.html" ]; then cp -f index.html www/index.html; fi
+          if [ -f "manifest.json" ]; then cp -f manifest.json www/manifest.json; fi
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
@@ -39,6 +39,94 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Enable RawBT & external intents in Android
+        run: |
+          python3 - << 'PY'
+          import pathlib
+
+          # 1. Patch AndroidManifest.xml with USB Host & <queries> for RawBT & WhatsApp
+          mf = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          m = mf.read_text(encoding='utf-8')
+          queries_block = '''
+              <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+              <queries>
+                  <package android:name="ru.a402d.rawbtprinter" />
+                  <package android:name="com.whatsapp" />
+                  <package android:name="com.whatsapp.w4b" />
+                  <intent>
+                      <action android:name="android.intent.action.VIEW" />
+                      <data android:scheme="rawbt" />
+                  </intent>
+              </queries>
+          '''
+          if 'ru.a402d.rawbtprinter' not in m:
+              m = m.replace('</manifest>', queries_block + '</manifest>', 1)
+          mf.write_text(m, encoding='utf-8')
+
+          # 2. Patch MainActivity.java to forward rawbt:, intent:, whatsapp:, tel: directly to Android
+          java_files = list(pathlib.Path('android/app/src/main/java').rglob('MainActivity.java'))
+          if java_files:
+              ma = java_files[0]
+              pkg_line = [ln for ln in ma.read_text(encoding='utf-8').splitlines() if ln.startswith('package ')][0]
+              ma.write_text(f'''{pkg_line}
+
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebView;
+          import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.BridgeWebViewClient;
+
+          public class MainActivity extends BridgeActivity {{
+              @Override
+              public void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  if (getBridge() != null && getBridge().getWebView() != null) {{
+                      getBridge().setWebViewClient(new BridgeWebViewClient(getBridge()) {{
+                          private boolean handleExternal(String url) {{
+                              if (url == null) return false;
+                              if (url.startsWith("intent:")) {{
+                                  try {{
+                                      Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                                      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                      startActivity(intent);
+                                      return true;
+                                  }} catch (Exception e) {{
+                                      try {{
+                                          Intent raw = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=ru.a402d.rawbtprinter"));
+                                          raw.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                          startActivity(raw);
+                                      }} catch (Exception ignored) {{}}
+                                      return true;
+                                  }}
+                              }}
+                              if (url.startsWith("rawbt:") || url.startsWith("whatsapp:") || url.startsWith("tel:")) {{
+                                  try {{
+                                      Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                                      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                      startActivity(intent);
+                                      return true;
+                                  }} catch (Exception e) {{
+                                      return true;
+                                  }}
+                              }}
+                              return false;
+                          }}
+
+                          @Override
+                          public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {{
+                              if (handleExternal(request.getUrl().toString())) return true;
+                              return super.shouldOverrideUrlLoading(view, request);
+                          }}
+                      }});
+                  }}
+              }}
+          }}
+          ''', encoding='utf-8')
+          print('Patched AndroidManifest.xml and MainActivity.java successfully!')
+          PY
 
       - name: Build Debug APK
         working-directory: android
@@ -51,3 +139,4 @@ jobs:
         with:
           name: ben-nahad-pos-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
