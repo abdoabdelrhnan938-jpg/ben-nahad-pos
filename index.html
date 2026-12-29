@@ -4805,6 +4805,51 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
 @keyframes navShine{25%,100%{transform:translateX(320%)}}
 @keyframes navPop{from{transform:scale(.8)}}
 </style>
+<style>@media screen{html body .cb-actions{grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:4px !important}html body .cb-actions .cb-btn{min-width:0;padding-left:2px;padding-right:2px}}</style>
+<style id="pillNav">@media screen{
+html:root:root:root:root:root body #mainNav{display:flex !important;gap:4px !important;left:82px !important;right:10px !important;padding:5px !important;border-radius:999px !important;background:rgba(190,180,176,.55) !important;border:0 !important;box-shadow:0 8px 22px rgba(40,28,18,.18) !important}
+html:root:root:root:root:root body #mainNav::after{display:none}
+html:root:root:root:root:root body #mainNav button{flex:1;min-width:0;height:52px;display:flex !important;align-items:center;justify-content:center;gap:6px;border-radius:999px !important;background:transparent !important;color:#111 !important;box-shadow:none !important;transition:flex-grow .35s cubic-bezier(.3,1.3,.5,1),background .25s}
+html:root:root:root:root:root body #mainNav button.active{flex-grow:2.3;background:#fff !important;color:#111 !important;box-shadow:0 2px 8px rgba(0,0,0,.08) !important}
+html:root:root:root:root:root body #mainNav button svg{width:24px;height:24px;flex:none}
+html:root:root:root:root:root body #mainNav button .nl{display:none;white-space:nowrap;font-size:14px;font-weight:900}
+html:root:root:root:root:root body #mainNav button.active .nl{display:inline}
+html:root:root:root:root:root body #mainNav button .nav-badge.hidden{display:none}
+#bnFab{position:fixed;left:10px;bottom:calc(4px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;border:0;background:#000;color:#fff;z-index:90;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+#bnFab svg{width:28px;height:28px}
+}
+@media print{#bnFab{display:none}}
+</style>
+<style id="screenFix">@media screen{
+html:root:root:root:root:root:root body #view-orders #productsGrid .prod-title-64314{line-height:1.45 !important;height:auto !important;min-height:2.9em;max-height:none !important;overflow:visible !important;display:block !important;padding-bottom:2px}
+html:root:root:root:root:root:root body #view-orders #productsGrid .prod-card-64314{height:auto !important;overflow:visible !important}
+html:root:root:root:root:root:root body #checkoutBar64314{bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important;left:8px !important;right:8px !important;width:auto !important;border-radius:20px !important;background:rgba(240,236,231,.96) !important}
+html:root:root:root:root:root:root body #view-orders #productsGrid,html:root:root:root:root:root:root body #view-orders #categoryPills{padding-bottom:110px !important}
+html:root:root:root:root:root:root body .cb-actions .cb-btn.shop{background:#1d1b1a !important;color:#fff !important;border:0 !important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px}
+html:root:root:root:root:root:root body .cb-actions .cb-btn.shop svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+html:root:root:root:root:root:root body .pos-header,html:root:root:root:root:root:root body .header-64314{border-radius:18px !important}
+}</style>
+<style id="railPill">@media screen{
+html:root:root:root:root:root:root:root body #view-orders #categoryPills{background:rgba(190,180,176,.55) !important;border-radius:28px !important;padding:4px !important;gap:2px !important;box-shadow:0 8px 22px rgba(40,28,18,.18) !important}
+html:root:root:root:root:root:root:root body #view-orders #categoryPills .cat-btn{color:#111 !important;border-radius:999px !important;min-height:42px !important;margin:0 !important}
+html:root:root:root:root:root:root:root body #view-orders #categoryPills .cat-btn.active{background:#fff !important;color:#111 !important;box-shadow:0 2px 8px rgba(0,0,0,.1) !important}
+html:root:root:root:root:root:root:root body #view-orders #categoryPills .cat-btn.bn-moving{background:transparent !important;box-shadow:none !important}
+html:root:root:root:root:root:root:root body .bnGlide{background:#fff;border-radius:999px;box-shadow:none;mix-blend-mode:soft-light}
+html:root:root:root:root:root:root:root body #view-orders #productsGrid{gap:4px !important}
+html:root:root:root:root:root:root:root body #view-orders #globalWeightBar{gap:4px !important;margin-top:0 !important;margin-bottom:4px !important}
+html:root:root:root:root:root:root:root body #view-orders #productsGrid .prod-card-64314{padding:5px !important;border-radius:14px !important}
+}</style>
+<style id="rail4col">@media screen{
+html:root:root:root:root:root:root:root:root:root body #view-orders #categoryPills,html:root:root:root:root:root:root:root:root:root body #view-orders #categoryPills.open{flex:0 0 62px !important;width:62px !important;padding:4px !important;gap:3px !important}
+html:root:root:root:root:root:root:root:root:root body #view-orders #categoryPills .railTgl{display:none !important}
+html:root:root:root:root:root:root:root:root:root body #view-orders #categoryPills .cat-btn,html:root:root:root:root:root:root:root:root:root body #view-orders #categoryPills.open .cat-btn{flex-direction:column !important;justify-content:center !important;gap:2px !important;padding:4px 0 !important;min-height:52px !important}
+html:root:root:root:root:root:root:root:root:root body #view-orders #categoryPills .cn,html:root:root:root:root:root:root:root:root:root body #view-orders #categoryPills.open .cn{display:block !important;font-size:10.5px !important;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html:root:root:root:root:root:root:root:root:root body #view-orders #productsGrid.products-grid-64314{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:3px !important}
+html:root:root:root:root:root:root:root:root:root body #view-orders #productsGrid .prod-card-64314{padding:3px !important;min-width:0;border-radius:11px !important}
+html:root:root:root:root:root:root:root:root:root body #view-orders #productsGrid .prod-title-64314{font-size:10.5px !important;line-height:1.4 !important;overflow-wrap:anywhere}
+html:root:root:root:root:root:root:root:root:root body #view-orders #productsGrid .prod-price-btn-64314{font-size:10px !important;padding:4px 1px !important;gap:2px !important;min-width:0;width:100%;justify-content:center;white-space:nowrap;border-radius:8px !important}
+html:root:root:root:root:root:root:root:root:root body #view-orders #productsGrid .prod-price-btn-64314 *{font-size:10px !important;margin:0 !important;min-width:0 !important;padding:0 !important}
+}</style>
 </head>
 <body>
 <div id="bnSplash" onclick="this.remove()">
@@ -4824,10 +4869,11 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
     </div>
   </div>
   <nav id="mainNav" aria-label="التنقل الرئيسي">
-  <button type="button" class="tab-btn active" data-tab="orders" onclick="switchTab('orders')">الطلبات</button>
-  <button type="button" class="tab-btn" data-tab="saved" onclick="switchTab('saved')">المحفوظة <span class="nav-badge hidden js-prep-badge">0</span></button>
-  <button type="button" class="tab-btn" data-tab="settings" onclick="switchTab('settings')">الإعدادات</button>
+  <button type="button" class="tab-btn active" data-tab="orders" onclick="switchTab('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="nl">الطلبات</span></button>
+  <button type="button" class="tab-btn" data-tab="saved" onclick="switchTab('saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="nl">المحفوظة</span> <span class="nav-badge hidden js-prep-badge">0</span></button>
+  <button type="button" class="tab-btn" data-tab="settings" onclick="switchTab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="nl">الإعدادات</span></button>
 </nav>
+<button type="button" id="bnFab" onclick="toggleShopMode()" aria-label="قسم المحل" title="قسم المحل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="app-shell">
     <!-- Top Header (64314.jpg layout) -->
     <header class="header-64314">
@@ -4879,16 +4925,9 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
         <div class="live-inv-body">
           <div id="liveInvList"></div>
           <div class="li-fields-grid" onclick="event.stopPropagation()">
-            <div class="li-row-2">
-              <input type="text" id="liName" class="li-input" placeholder="اسم العميل" autocomplete="off" oninput="syncLiveFieldToForm('coName', this.value)" />
-              <input type="tel" id="liPhone" class="li-input" placeholder="رقم التليفون" autocomplete="off" oninput="syncLiveFieldToForm('coPhone', this.value);autoFillCustomerByPhone(this.value)" />
-            </div>
-            <input type="text" id="liAddress" class="li-input li-full" placeholder="العنوان" autocomplete="off" oninput="syncLiveFieldToForm('coAddress', this.value)" />
-            <div class="li-row-2">
-              <input type="number" id="liFee" class="li-input" min="0" step="1" placeholder="سعر التوصيل" oninput="syncLiveFieldToForm('coFee', this.value)" />
-              <input type="text" id="liNotes" class="li-input" placeholder="ملاحظات" autocomplete="off" oninput="syncLiveFieldToForm('coNotes', this.value)" />
-            </div>
-          </div>
+<div class="li-line li-a"><input type="tel" id="liPhone" class="li-input" placeholder="رقم التليفون" autocomplete="off" oninput="syncLiveFieldToForm('coPhone', this.value);autoFillCustomerByPhone(this.value)" /><input type="text" id="liName" class="li-input" placeholder="اسم العميل" autocomplete="off" oninput="syncLiveFieldToForm('coName', this.value)" /><input type="text" id="liNotes" class="li-input" placeholder="ملاحظات" autocomplete="off" oninput="syncLiveFieldToForm('coNotes', this.value)" /></div>
+<div class="li-line li-b"><input type="text" id="liAddress" class="li-input" placeholder="العنوان" autocomplete="off" oninput="syncLiveFieldToForm('coAddress', this.value)" /><input type="number" id="liFee" class="li-input" min="0" step="1" placeholder="سعر التوصيل" oninput="syncLiveFieldToForm('coFee', this.value)" /></div>
+</div>
           <div class="live-inv-foot">
             <button type="button" class="live-cust-pill li-delivery-btn" id="liveCustPill" onclick="openCustomerFast()">دليفري، اختيار عميل</button>
             <div style="display:flex;align-items:center;gap:6px;min-width:0">
@@ -5302,6 +5341,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
           <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           <span>طباعة</span>
         </button>
+        <button type="button" class="cb-btn shop" onclick="shopInvoice()"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg><span>المحل</span></button>
         <button type="button" class="cb-btn save" onclick="quickCheckoutAction('save')">
           <span>حفظ</span>
         </button>
@@ -5657,7 +5697,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
       }
       listEl.innerHTML = `<div class="live-inv-list">` + cart.map(it => {
         const kgTxt = it.grams ? `${+(it.grams / 1000).toFixed(3)} كجم` : (it.weightLabel || '');
-        const addons = (it.addons || []).map(a => `<span class="live-addon-chip">+ ${esc(a.name)} ${a.grams ? a.grams + ' جم' : ''}</span>`).join('');
+        const addons = (it.addons || []).map(a => `<span class="live-addon-chip">+ ${esc(a.name)} ${addonAmt(a)}</span>`).join('') + (sumText(it) ? `<span class="live-addon-chip">${sumText(it)}</span>` : '');
         const addonBtn = it.productId
           ? `<button type="button" class="live-addon-btn ${it.addons && it.addons.length ? 'edit' : ''}" onclick="event.stopPropagation();editCartItem('${esc(it.id)}')">${it.addons && it.addons.length ? 'تعديل الإضافة' : '+ إضافة'}</button>`
           : '';
@@ -6062,6 +6102,22 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
     }
 
     /* -------- ADD-ONS MODAL (matches video 00:33–00:58) -------- */
+    function addonCost(a, n) { return a.mode === 'count' ? a.pricePerKg * n : a.pricePerKg * n / 1000; }
+    function addonAmt(a) { const n = a.grams ? a.grams + ' جم' : (a.qty ? '× ' + a.qty : ''); return a.cost != null ? n + ' = ' + fmtMoney(a.cost) + ' ج' : n; }
+    // item and add-ons are worked out separately, then added together
+    function sumText(it) {
+      const ad = it.addons || [];
+      if (!ad.length) return '';
+      const extra = ad.reduce((t, a) => t + (Number(a.cost) || 0), 0);
+      const extraG = ad.reduce((t, a) => t + (Number(a.grams) || 0), 0);
+      const base = Number(it.basePrice) || 0;
+      const q = it.qty || 1;
+      let t = fmtMoney(base) + ' + ' + fmtMoney(extra) + ' = ' + fmtMoney(base + extra) + ' ج';
+      if (it.grams && extraG) t = (it.grams + extraG) + ' جم: ' + t;
+      if (q > 1) t += ' × ' + q + ' = ' + fmtMoney((base + extra) * q) + ' ج';
+      return t;
+    }
+
     function openAddonsModal(pid) {
       const p = state.products.find(x => x.id === pid);
       if (!p) return;
@@ -6069,7 +6125,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
       modalAddonProduct = p;
       modalAddonGrams = getProductGrams(pid);
       modalAddonState = {};
-      state.addons.forEach(a => { modalAddonState[a.id] = { checked: false, grams: 50 }; });
+      state.addons.forEach(a => { modalAddonState[a.id] = { checked: false, grams: a.mode === 'count' ? 1 : 50 }; });
       renderAddonsModalContent();
     }
 
@@ -6084,7 +6140,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
       modalAddonState = {};
       state.addons.forEach(a => {
         const ex = (it.addons || []).find(x => x.id === a.id || x.name === a.name);
-        modalAddonState[a.id] = { checked: !!ex, grams: ex ? ex.grams : 50 };
+        modalAddonState[a.id] = { checked: !!ex, grams: a.mode === 'count' ? (ex?.qty || 1) : (ex?.grams || 50) };
       });
       renderAddonsModalContent();
     }
@@ -6096,7 +6152,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
       let addonsTotal = 0;
       state.addons.forEach(a => {
         const st = modalAddonState[a.id];
-        if (st && st.checked) addonsTotal += a.pricePerKg * st.grams / 1000;
+        if (st && st.checked) addonsTotal += addonCost(a, st.grams);
       });
       const unitTotal = basePrice + addonsTotal;
 
@@ -6125,12 +6181,12 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
                   <input type="checkbox" ${st.checked ? 'checked' : ''} onchange="toggleModalAddon('${esc(a.id)}', this.checked)" />
                   <div>
                     <div class="addon-opt-name">${esc(a.name)}</div>
-                    <div class="addon-opt-sub">${fmtMoney(a.pricePerKg)} ج / كيلو • ${fmtMoney(sample50)} ج / 50جم</div>
+                    <div class="addon-opt-sub">${a.mode === 'count' ? fmtMoney(a.pricePerKg) + ' ج / قطعة' : fmtMoney(a.pricePerKg) + ' ج / كيلو • ' + fmtMoney(sample50) + ' ج / 50جم'}</div>
                   </div>
                 </label>
                 <div class="addon-grams-wrap">
-                  <input type="number" min="1" step="5" value="${st.grams}" oninput="setModalAddonGrams('${esc(a.id)}', this.value)" />
-                  <span style="font-size:11.5px;color:var(--text-muted)">جم</span>
+                  <input type="number" min="1" step="${a.mode === 'count' ? 1 : 5}" value="${st.grams}" oninput="setModalAddonGrams('${esc(a.id)}', this.value)" />
+                  <span style="font-size:11.5px;color:var(--text-muted)">${a.mode === 'count' ? 'عدد' : 'جم'}</span>
                 </div>
               </div>`;
           }).join('') : `<div style="text-align:center;color:var(--text-muted);padding:14px;font-size:12.5px">لا توجد إضافات مسجلة في المخزون</div>`}
@@ -6154,7 +6210,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
       let addonsTotal = 0;
       state.addons.forEach(a => {
         const st = modalAddonState[a.id];
-        if (st && st.checked) addonsTotal += a.pricePerKg * st.grams / 1000;
+        if (st && st.checked) addonsTotal += addonCost(a, st.grams);
         const row = document.getElementById('aopt_' + a.id);
         if (row) row.classList.toggle('selected', !!(st && st.checked));
       });
@@ -6192,8 +6248,9 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
             chosen.push({
               id: a.id,
               name: a.name,
-              grams: st.grams,
-              cost: +(a.pricePerKg * st.grams / 1000).toFixed(2)
+              grams: a.mode === 'count' ? 0 : st.grams,
+              qty: a.mode === 'count' ? st.grams : 0,
+              cost: +addonCost(a, st.grams).toFixed(2)
             });
           }
         });
@@ -6323,7 +6380,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
                 </div>
                 <div class="co-item-price">${it.isCustom && lt === 0 ? 'بدون سعر' : fmtMoney(lt) + ' ج'}</div>
               </div>
-              ${(it.addons || []).length ? `<div class="addons-tags">${it.addons.map(a => `<span class="addon-tag">${esc(a.name)} ${a.grams}جم</span>`).join('')}</div>` : ''}
+              ${(it.addons || []).length ? `<div class="addons-tags">${it.addons.map(a => `<span class="addon-tag">${esc(a.name)} ${addonAmt(a)}</span>`).join('')}<span class="addon-tag">${sumText(it)}</span></div>` : ''}
               <div class="co-item-ctrl">
                 <div class="qty-box">
                   <button onclick="changeCartQty('${esc(it.id)}', -1);openCartModal()">−</button>
@@ -6645,7 +6702,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
                 </div>
                 <div class="co-item-price">${it.isCustom && lt === 0 ? 'بدون سعر' : fmtMoney(lt) + ' ج'}</div>
               </div>
-              ${(it.addons || []).length ? `<div class="addons-tags">${it.addons.map(a => `<span class="addon-tag">${esc(a.name)} ${a.grams}جم</span>`).join('')}</div>` : ''}
+              ${(it.addons || []).length ? `<div class="addons-tags">${it.addons.map(a => `<span class="addon-tag">${esc(a.name)} ${addonAmt(a)}</span>`).join('')}<span class="addon-tag">${sumText(it)}</span></div>` : ''}
               <div class="co-item-ctrl">
                 <div class="qty-box">
                   <button onclick="changeCartQty('${esc(it.id)}', -1)">−</button>
@@ -6668,6 +6725,17 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
         <div class="tot-row"><span>رسوم التوصيل</span><strong>${fmtMoney(fee)} ج</strong></div>
         <div class="tot-row grand"><span>الإجمالي المطلوب</span><span>${fmtMoney(grand)} ج</span></div>
       `;
+    }
+
+    // In-store customer: same cart, no customer data and no delivery fee
+    function shopInvoice() {
+      if (blockWorker()) return;
+      if (!cart.length) { showToast('أضف صنف واحد على الأقل'); return; }
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      set('coName', 'زبون المحل');
+      ['coPhone', 'coAddress', 'coMapUrl', 'coZone', 'coNotes'].forEach(id => set(id, ''));
+      set('coFee', '0');
+      saveAndIssueInvoice();
     }
 
     function saveAndIssueInvoice() {
@@ -6719,7 +6787,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
       state.invoices.unshift(inv);
 
       // Upsert customer into directory with latest order
-      if (phone || name !== 'عميل دليفري') {
+      if (phone || (name !== 'عميل دليفري' && name !== 'زبون المحل')) {
         const np = normPhone(phone);
         const tail10 = np.length >= 10 ? np.slice(-10) : np;
         const idx = !np ? state.customers.findIndex(c => !normPhone(c.phone) && c.name === name) : state.customers.findIndex(c => {
@@ -6796,7 +6864,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
         sep,
         ...inv.items.map(it => {
           const base = `${it.name} — ${it.weightLabel} x${it.qty}: ${it.isCustom && it.lineTotal === 0 ? 'بدون سعر' : fmtMoney(it.lineTotal) + ' ج'}`;
-          const ads = (it.addons || []).map(a => `  + ${a.name}${a.grams ? ' ' + a.grams + ' جم' : ''}`).join('\n');
+          const ads = (it.addons || []).map(a => `  + ${a.name}${' ' + addonAmt(a)}`).join('\n') + (sumText(it) ? '\n  ' + sumText(it) : '');
           return ads ? `${base}\n${ads}` : base;
         }),
         sep,
@@ -6830,7 +6898,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
         const q = it.qty > 1 ? `×${it.qty}` : '';
         const lt = it.lineTotal !== undefined ? it.lineTotal : (Number(it.unitTotal || 0) * Number(it.qty || 1));
         const p = it.isCustom && lt === 0 ? 'بدون سعر' : `${fmtMoney(lt)}ج`;
-        const ads = (it.addons || []).map(a => `${a.name}${a.grams ? ' ' + a.grams + 'جم' : ''}`).join('، ');
+        const ads = (it.addons || []).map(a => `${a.name}${' ' + addonAmt(a)}`).join('، ') + (sumText(it) ? ' — ' + sumText(it) : '');
         const cleanName = String(it.name || '').replace(/\s*\(عرض\)\s*/g, ' ').trim();
         return `${cleanName} (${it.weightLabel}${q}) ${p}${ads ? ' + ' + ads : ''}`;
       });
@@ -6995,7 +7063,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
                 const unit = line / qty;
                 return `<tr>
                   <td class="rcp-num">${qty}</td>
-                  <td class="rcp-item-cell">${esc(it.name)} (${esc(it.weightLabel)})${(it.addons || []).map(a => `<div class="rcp-addon-line">+ ${esc(a.name)}${a.grams ? ' ' + a.grams + ' جم' : ''}</div>`).join('')}</td>
+                  <td class="rcp-item-cell">${esc(it.name)} (${esc(it.weightLabel)})${(it.addons || []).map(a => `<div class="rcp-addon-line">+ ${esc(a.name)}${' ' + addonAmt(a)}</div>`).join('')}${sumText(it) ? `<div class="rcp-addon-line">${sumText(it)}</div>` : ''}</td>
                   <td class="rcp-num">${it.isCustom && line === 0 ? '—' : fmtDec2(unit)}</td>
                   <td class="rcp-num">${it.isCustom && line === 0 ? 'بدون سعر' : fmtDec2(line)}</td>
                 </tr>`;
@@ -7471,7 +7539,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
               <div class="inv-row-name">${esc(a.name)}</div>
               <div class="inv-row-sub">تُحسب بالجرام تلقائيًا</div>
             </div>
-            <div class="inv-row-price">${fmtMoney(a.pricePerKg)} ج / كيلو</div>
+            <div class="inv-row-price">${fmtMoney(a.pricePerKg)} ج / ${a.mode === 'count' ? 'قطعة' : 'كيلو'}</div>
             <button class="icon-sm" onclick="openAddonModal('${esc(a.id)}')" title="تعديل">✎</button>
             <button class="icon-sm del" onclick="deleteAddon('${esc(a.id)}')" title="حذف">×</button>
           </div>`).join('') : `<div class="empty-state">لا توجد إضافات مطابقة</div>`;
@@ -7568,7 +7636,8 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
         </div>
         <div class="form-stack">
           <div class="field"><label>اسم الإضافة</label><input id="amName" value="${esc(a ? a.name : '')}" /></div>
-          <div class="field"><label>سعر الكيلو (ج)</label><input type="number" id="amPrice" value="${a ? a.pricePerKg : 1000}" /></div>
+          <div class="field"><label>طريقة البيع</label><select id="amMode"><option value="weight">بالوزن (السعر للكيلو)</option><option value="count"${a && a.mode === 'count' ? ' selected' : ''}>بالعدد (السعر للقطعة)</option></select></div>
+          <div class="field"><label>السعر (ج)</label><input type="number" id="amPrice" value="${a ? a.pricePerKg : 1000}" /></div>
           <button class="btn-gold" style="padding:11px" onclick="saveAddon('${a ? esc(a.id) : ''}')">حفظ الإضافة</button>
         </div>
       `);
@@ -7577,11 +7646,17 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
       const name = (document.getElementById('amName').value || '').trim();
       const pricePerKg = Math.max(0, Number(document.getElementById('amPrice').value) || 0);
       if (!name) { showToast('اكتب اسم الإضافة'); return; }
+      const mode = document.getElementById('amMode')?.value || 'weight';
+      if (Array.isArray(state.pieces)) {
+        const pc = state.pieces.find(x => x.name === name);
+        if (pc) { pc.price = pricePerKg; pc.mode = mode; }
+        else state.pieces.push({ id: 'pc_' + Date.now(), name, price: pricePerKg, mode });
+      }
       if (id) {
         const idx = state.addons.findIndex(x => x.id === id);
-        if (idx >= 0) state.addons[idx] = { ...state.addons[idx], name, pricePerKg };
+        if (idx >= 0) state.addons[idx] = { ...state.addons[idx], name, pricePerKg, mode };
       } else {
-        state.addons.push({ id: 'a_' + Date.now(), name, pricePerKg });
+        state.addons.push({ id: 'a_' + Date.now(), name, pricePerKg, mode });
       }
       saveState(); closeModal(); renderInventory(); showToast('تم حفظ الإضافة');
     }
@@ -8308,7 +8383,8 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
         const line = Number(it.lineTotal) || 0;
         const unit = line / qty;
         const mainLines = wrapText(`${it.name} (${it.weightLabel})`, nW - 12, `800 ${fsCell}px ${fontFam}`);
-        const addonLines = (it.addons || []).map(a => `+ ${a.name}${a.grams ? ' ' + a.grams + ' جم' : ''}`);
+        const addonLines = (it.addons || []).map(a => `+ ${a.name}${' ' + addonAmt(a)}`);
+        if (sumText(it)) sumText(it).split(' | ').forEach(l => addonLines.push(l));
         const mainLh = Math.round(fsCell * 1.35);
         const adLh = Math.round(fsSmall * 1.25);
         const rowH = Math.max(pw === 50 ? 30 : 40, mainLines.length * mainLh + addonLines.length * adLh + 10);
@@ -8728,15 +8804,15 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
           <button type="button" class="modal-close" onclick="closeModal()">×</button>
         </div>
         <div class="two-col" style="margin-bottom:7px">
-          <div class="field"><label>اسم العميل (اختياري)</label><input type="text" id="extCustName" value="${esc(prevName)}" placeholder="عميل خارجي" /></div>
-          <div class="field"><label>الهاتف (اختياري)</label><input type="tel" id="extCustPhone" value="${esc(prevPhone)}" placeholder="01xxxxxxxxx" /></div>
+          <input type="hidden" id="extCustName" value="زبون المحل" />
+          <input type="hidden" id="extCustPhone" value="" />
         </div>
-        <div class="field" style="margin-bottom:7px"><label>العنوان (اختياري)</label><input type="text" id="extCustAddr" value="${esc(prevAddr)}" placeholder="العنوان..." /></div>
+        <input type="hidden" id="extCustAddr" value="" />
         <div style="font-size:11.5px;font-weight:800;margin:6px 0 4px">الأصناف / البنود</div>
         ${rows}
         <button type="button" class="btn-outline" style="width:100%;padding:6px;font-size:11.5px;margin-bottom:8px" onclick="addExtItemRow()">+ إضافة بند آخر</button>
         <div class="two-col" style="margin-bottom:8px;align-items:end">
-          <div class="field"><label>رسوم التوصيل (ج)</label><input type="number" id="extFee" min="0" step="1" value="${esc(prevFee)}" oninput="updateExtTotalPreview()" /></div>
+          <input type="hidden" id="extFee" value="0" />
           <div style="padding:8px 10px;border-radius:10px;background:var(--pos-caramel-soft);text-align:center">
             <div style="font-size:10px;color:var(--pos-muted)">الإجمالي</div>
             <div id="extTotalPreview" style="font-size:15px;font-weight:900;color:var(--pos-text)">0.00 ج.م</div>
@@ -9302,6 +9378,7 @@ html:root:root:root:root body #mainNav button.active{background:rgba(29,27,26,.8
         }
         _cloudDb = window.firebase.firestore(app);
         try { _cloudDb.enablePersistence().catch(() => {}); } catch (e) {}
+        setTimeout(() => window.startDataSync && window.startDataSync(), 0);
         if (_cloudUnsub) { _cloudUnsub(); _cloudUnsub = null; }
         _cloudFirstSnap = true;
         const myDev = getCloudDeviceId();
@@ -9432,6 +9509,216 @@ function typeGrams(v){
 setTimeout(()=>document.getElementById('bnSplash')?.remove(),2900);
 (()=>{const bar=document.getElementById('checkoutBar64314');if(!bar)return;let last=bar.textContent;
 new MutationObserver(()=>{if(bar.textContent===last)return;last=bar.textContent;bar.classList.remove('bn-pop');void bar.offsetWidth;bar.classList.add('bn-pop');}).observe(bar,{childList:true,subtree:true,characterData:true});})();
+</script>
+<style id="railMotion">@media screen{
+html:root:root:root:root:root body #view-orders #categoryPills{background:#2a1c10 !important;border-radius:18px;padding:6px 5px;box-shadow:0 10px 26px rgba(42,28,16,.3)}
+html:root:root:root:root:root body #view-orders #categoryPills .cat-btn{background:transparent !important;color:#e9dcc4 !important;box-shadow:none !important;border:0 !important;border-radius:11px !important;position:relative;z-index:1;transition:background .25s,color .25s}
+html:root:root:root:root:root body #view-orders #categoryPills .cat-btn.active{background:#4a351f !important;color:#fff !important;box-shadow:inset -3px 0 0 #f0a52e !important}
+html:root:root:root:root:root body #view-orders #categoryPills .cat-btn.bn-moving{background:transparent !important;box-shadow:none !important}
+html:root:root:root:root:root body #view-orders #categoryPills.bn-intro .cat-btn{animation:railIn .45s ease-out both}
+}
+.bnGlide{position:fixed;z-index:0;border-radius:11px;background:#4a351f;box-shadow:inset -3px 0 0 #f0a52e;pointer-events:none}
+@keyframes railIn{from{opacity:0;transform:translateX(18px)}}
+</style>
+<script>
+(()=>{const rail=document.getElementById('categoryPills');if(!rail)return;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function intro(){if(still)return;const b=rail.querySelectorAll('.cat-btn');b.forEach((x,i)=>x.style.animationDelay=(i*55)+'ms');rail.classList.add('bn-intro');setTimeout(()=>{rail.classList.remove('bn-intro');b.forEach(x=>x.style.animationDelay='')},500+b.length*55);}
+setTimeout(intro,2400);
+document.getElementById('mainNav')?.addEventListener('click',()=>setTimeout(intro,0));
+rail.addEventListener('click',()=>{const a=rail.querySelector('.cat-btn.active');if(!a||still)return;const f=a.getBoundingClientRect();
+ requestAnimationFrame(()=>{const n=rail.querySelector('.cat-btn.active');if(!n)return;const t=n.getBoundingClientRect();if(t.top===f.top)return;
+ const g=document.createElement('div');g.className='bnGlide';Object.assign(g.style,{left:t.left+'px',top:t.top+'px',width:t.width+'px',height:t.height+'px'});
+ n.classList.add('bn-moving');rail.style.background='';document.body.appendChild(g);
+ g.style.zIndex=30;g.style.opacity=.55;
+ g.animate([{transform:`translate(${f.left-t.left}px,${f.top-t.top}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{g.remove();n.classList.remove('bn-moving');};});},true);
+})();
+</script>
+<style id="glassRail">@media screen{
+html:root:root:root:root:root:root:root:root body #view-orders .orders-split{display:flex !important;gap:6px !important}
+html:root:root:root:root:root:root:root:root body #view-orders .orders-main-col{flex:1 1 0 !important;min-width:0 !important;width:auto !important}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills{flex:0 0 58px !important;width:58px !important;min-width:0 !important;background:rgba(255,255,255,.45) !important;border:1px solid rgba(255,255,255,.75) !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px !important;padding:6px !important;gap:6px !important;transition:flex-basis .35s cubic-bezier(.3,1.2,.5,1),width .35s cubic-bezier(.3,1.2,.5,1)}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills.open{flex-basis:128px !important;width:128px !important}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills .cat-btn{display:flex !important;align-items:center;justify-content:center;gap:6px;padding:3px !important;min-height:40px !important;width:100%;border-radius:14px !important;overflow:hidden;flex:none}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills .ci{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills .ci svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills .cn{display:none;white-space:nowrap;font-size:12.5px;font-weight:900}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills.open .cat-btn{justify-content:flex-start}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills.open .cn{display:inline}
+html:root:root:root:root:root:root:root:root body #view-orders #categoryPills .railTgl{flex:none;height:30px;border:0;border-radius:999px;background:#fff;color:#1d1b1a;font-size:18px;font-weight:900}
+}</style>
+<script>
+(()=>{const rail=document.getElementById('categoryPills');if(!rail)return;
+const I={'الكل':['#d85a30','<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'],
+'بن تركى':['#712b13','<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9z"/>'],
+'مخصوص':['#ba7517','<path d="M3 7l4 5 5-7 5 7 4-5-2 12H5z"/>'],
+'خلطات':['#534ab7','<path d="M3 7h3l12 10h3M3 17h3L18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/>'],
+'اربيكات':['#3b6d11','<path d="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 12c0-5 3-8 8-8 0 5-3 8-8 8z"/>'],
+'اسبريسو':['#185fa5','<path d="M13 3L5 14h6l-1 7 9-11h-6z"/>'],
+'نكهات':['#993556','<circle cx="12" cy="12" r="5"/><path d="M8 10L3 7v10l5-3M16 10l5-3v10l-5-3"/>'],
+'مختصه':['#0f6e56','<path d="M6 4h12l3 5-9 11L3 9zM3 9h18"/>'],
+'إضافات':['#5b4636','<path d="M12 5v14M5 12h14M4 4h16v16H4z"/>'],
+'عروض':['#a32d2d','<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C9 7 7 3 10 3s2 4 2 4 0-4 2-4 1 4-2 4z"/>']};
+const norm=t=>t.replace(/ي/g,'ى').replace(/ة/g,'ه').trim();
+const keys=Object.keys(I);
+let open=false;try{open=localStorage.getItem('bnRailOpen')==='1';}catch(e){}
+function paint(){rail.classList.toggle('open',open);
+ rail.querySelectorAll('.cat-btn:not([data-ic])').forEach(b=>{const name=b.textContent.trim();const k=keys.find(x=>norm(name).startsWith(norm(x)))||'الكل';
+  b.dataset.ic='1';b.setAttribute('aria-label',name);
+  const i=document.createElement('span');i.className='ci';i.style.background=I[k][0];i.innerHTML='<svg viewBox="0 0 24 24">'+I[k][1]+'</svg>';
+  const n=document.createElement('span');n.className='cn';n.textContent=name;b.replaceChildren(i,n);});
+ if(rail.children.length&&!rail.querySelector('.railTgl')){const t=document.createElement('button');t.type='button';t.className='railTgl';t.setAttribute('aria-label','فتح وقفل الأقسام');t.textContent=open?'›':'‹';
+  t.onclick=e=>{e.stopPropagation();open=!open;try{localStorage.setItem('bnRailOpen',open?'1':'0');}catch(x){}t.textContent=open?'›':'‹';rail.classList.toggle('open',open);};rail.prepend(t);}}
+new MutationObserver(paint).observe(rail,{childList:true});paint();})();
+</script>
+<style id="shopSection">@media screen{
+html:root:root:root:root:root:root:root:root:root:root body.bn-shop #liveInvoiceCard .li-fields-grid,html:root:root:root:root:root:root:root:root:root:root body.bn-shop #liveInvoiceCard .live-cust-pill{display:none !important}
+#bnShopHead{display:none}
+body.bn-shop #bnShopHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 8px;padding:8px 14px;border-radius:999px;background:#a9521f;color:#fff;font-weight:900;font-size:14px}
+#bnShopHead button{border:0;border-radius:999px;background:#fff;color:#1d1b1a;font-weight:900;padding:6px 14px}
+html body .cb-actions .cb-btn.shop{display:none !important}
+html body .cb-actions{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+html body.bn-shop #liveCustPill{display:none !important}
+html body #bnFab svg{transition:transform .25s}
+html body.bn-shop #bnFab{background:#a9521f}
+html body.bn-shop #bnFab svg{transform:rotate(45deg)}
+}</style>
+<script>
+let bnShop=false, bnShopCart=[], bnKeep=null;
+const BN_FIELDS=['coName','coPhone','coAddress','coMapUrl','coZone','coNotes','coFee','coDiscPerKg'];
+function bnShopFields(){const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
+  set('coName','زبون المحل');['coPhone','coAddress','coMapUrl','coZone','coNotes'].forEach(i=>set(i,''));set('coFee','0');}
+function bnRefresh(){const p=document.querySelector('.cb-btn.cash span');if(p)p.textContent={cash:'نقدًا',instapay:'انستاباي',vodafone:'فودافون'}[paymentMethod]||'نقدًا';
+  syncProductCartBadges();syncStickyCart();renderLiveInvoiceCard();}
+function toggleShopMode(on){
+  const want=on===undefined?!bnShop:on;
+  if(!bnShop&&want){ if(blockWorker())return; switchTab('orders');
+    bnKeep={cart,pay:paymentMethod,f:BN_FIELDS.map(i=>document.getElementById(i)?.value||'')};
+    bnShop=true;cart=bnShopCart;bnShopFields();document.getElementById('coDiscPerKg').value='';setPayment('cash');
+  } else if(bnShop&&!want){ bnShopCart=cart;bnShop=false;cart=bnKeep.cart;
+    BN_FIELDS.forEach((i,n)=>{const el=document.getElementById(i);if(el)el.value=bnKeep.f[n];});setPayment(bnKeep.pay);
+  } else return;
+  document.body.classList.toggle('bn-shop',bnShop);bnRefresh();
+}
+(()=>{
+  const nav=document.getElementById('mainNav');nav?.addEventListener('click',()=>toggleShopMode(false),true);
+  const at=document.querySelector('.orders-split');
+  if(at){const h=document.createElement('div');h.id='bnShopHead';h.innerHTML='<span>قسم المحل — زبون واقف</span><button type="button">رجوع للدليفري</button>';h.querySelector('button').onclick=()=>toggleShopMode(false);
+    const view=document.getElementById('view-orders');view.insertBefore(h,view.firstChild);}
+  const draft=window.saveDraft, clearD=window.clearDraft, issue=window.saveAndIssueInvoice, quick=window.quickCheckoutAction;
+  // while in the shop section the delivery draft must stay untouched
+  if(draft)window.saveDraft=function(){if(!bnShop)return draft.apply(this,arguments);};
+  if(clearD)window.clearDraft=function(){if(!bnShop)return clearD.apply(this,arguments);};
+  window.saveAndIssueInvoice=function(){if(bnShop)bnShopFields();const r=issue.apply(this,arguments);if(bnShop){bnShopCart=cart;bnShopFields();}return r;};
+  // printing from the shop saves the invoice first, then shows the receipt
+  window.quickCheckoutAction=function(m){if(bnShop){bnShopFields();if(m==='print')m='save';}return quick.call(this,m);};
+})();
+</script>
+<style id="pieceCards">@media screen{
+html body #view-orders #productsGrid .pc-step{display:flex;align-items:center;justify-content:space-between;background:#1d1b1a;color:#fff;border-radius:8px;margin-top:4px}
+html body #view-orders #productsGrid .pc-step button{border:0;background:transparent;color:#fff;font-size:17px;font-weight:900;padding:2px 7px}
+html body #view-orders #productsGrid .pc-step b{font-size:12px}
+html body #view-orders #productsGrid .pc-sub{display:block;width:100%;border:0;background:transparent;font-size:10.5px;font-weight:900;color:#1d1b1a;padding:2px 0}
+html body #view-orders #productsGrid input.pc-in{width:100%;min-width:0;height:26px;font-size:11px;text-align:center;border-radius:8px;padding:0 2px;margin-top:3px}
+}</style>
+<script>
+(()=>{
+const CAT='إضافات';
+if(!Array.isArray(state.pieces)){state.pieces=(state.addons||[]).map((a,i)=>({id:'pc_'+i+'_'+Date.now(),name:a.name,price:0}));saveState();}
+state.pieces.forEach(p=>{const ad=(state.addons||[]).find(x=>x.name===p.name);if(ad&&p.mode==='count'&&p.price>0&&!ad.mode){ad.mode='count';ad.pricePerKg=p.price;saveState();}});
+let editing='';
+const qtyOf=id=>cart.filter(c=>c.pieceId===id).reduce((t,c)=>t+(c.qty||1),0);
+function redraw(){renderProductsGrid();syncStickyCart();renderLiveInvoiceCard();}
+window.bnPiece=function(id,d){const p=state.pieces.find(x=>x.id===id);if(!p)return;
+  if(!p.price){editing=id;redraw();return;}
+  const w=p.mode==='weight';
+  if(w&&d>0&&!globalGrams){showToast('اختار الوزن الأول');return;}
+  const g=w?globalGrams:0;
+  const unit=w?+(p.price*g/1000).toFixed(2):p.price;
+  let c=w&&d<0?cart.filter(x=>x.pieceId===id).pop():cart.find(x=>x.pieceId===id&&(x.grams||0)===g);
+  if(c){c.qty=(c.qty||1)+d;if(c.qty<1)cart.splice(cart.indexOf(c),1);}
+  else if(d>0)cart.push({id:'ci_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),productId:null,pieceId:id,name:p.name,roast:'',grams:g,weightLabel:w?weightLabel(g):'قطعة',basePrice:unit,unitTotal:unit,addons:[],qty:1,isCustom:true});
+  redraw();};
+window.bnEditPiece=function(id){editing=id;renderProductsGrid();};
+window.bnSavePiece=function(id){const n=document.getElementById('pcName'),v=+document.getElementById('pcPrice').value;
+  const name=n.value.trim(),mode=document.getElementById('pcMode').value;if(!name||!(v>0)){showToast('اكتب الاسم والسعر');return;}
+  const p=state.pieces.find(x=>x.id===id);
+  if(p){p.name=name;p.price=v;cart.filter(c=>c.pieceId===id).forEach(c=>{c.name=name;c.basePrice=c.unitTotal=c.grams?+(v*c.grams/1000).toFixed(2):v;});p.mode=mode;}
+  else state.pieces.push({id:'pc_'+Date.now(),name,price:v,mode});
+  const ad=(state.addons||[]).find(x=>x.name===(p?p.name:name));if(ad){ad.mode=mode;ad.pricePerKg=v;}
+  editing='';saveState();redraw();};
+window.bnDelPiece=function(id){state.pieces=state.pieces.filter(x=>x.id!==id);editing='';saveState();redraw();};
+function card(p){const q=qtyOf(p.id);
+  if(editing===p.id)return `<div class="prod-card-64314" onclick="event.stopPropagation()"><input class="pc-in" id="pcName" value="${esc(p.name)}" placeholder="الاسم"><select class="pc-in" id="pcMode" aria-label="طريقة البيع"><option value="count">بالعدد</option><option value="weight"${p.mode==='weight'?' selected':''}>بالوزن</option></select><input class="pc-in" id="pcPrice" type="number" inputmode="decimal" value="${p.price||''}" placeholder="سعر القطعة/الكيلو"><div class="pc-step"><button type="button" onclick="bnSavePiece('${p.id}')">حفظ</button>${p.id==='new'?'':`<button type="button" aria-label="حذف" onclick="bnDelPiece('${p.id}')">×</button>`}</div></div>`;
+  return `<div class="prod-card-64314${q?' in-cart':''}" onclick="bnPiece('${p.id}',1)"><div class="prod-title-64314">${esc(p.name)}</div>
+    <button type="button" class="pc-sub" onclick="event.stopPropagation();bnEditPiece('${p.id}')">${p.price?fmtMoney(p.price)+(p.mode==='weight'?' ج/كجم ✎':' ج ✎'):'حدد السعر'}</button>
+    <div class="pc-step" onclick="event.stopPropagation()"><button type="button" onclick="bnPiece('${p.id}',1)">+</button><b>${q}</b><button type="button" onclick="bnPiece('${p.id}',-1)">−</button></div></div>`;}
+const grid0=window.renderProductsGrid;
+window.renderProductsGrid=function(){
+  if(selectedCat!==CAT)return grid0.apply(this,arguments);
+  const list=state.pieces.filter(p=>!prodSearch||p.name.toLowerCase().includes(prodSearch));
+  const add=editing==='new'?card({id:'new',name:'',price:0}):`<div class="prod-card-64314" onclick="bnEditPiece('new')"><div class="prod-title-64314">+ إضافة جديدة</div></div>`;
+  document.getElementById('productsGrid').innerHTML=list.map(card).join('')+add;syncStickyCart();};
+function addBtn(){const rail=document.getElementById('categoryPills');if(!rail||rail.querySelector('[data-pc]'))return;
+  const b=document.createElement('button');b.type='button';b.dataset.pc='1';b.className='cat-btn'+(selectedCat===CAT?' active':'');b.textContent=CAT;
+  b.onclick=()=>{selectedCat=CAT;editing='';renderOrders();};
+  const first=rail.querySelector('.cat-btn');first?first.after(b):rail.appendChild(b);}
+const orders0=window.renderOrders;
+window.renderOrders=function(){const r=orders0.apply(this,arguments);addBtn();return r;};
+addBtn();
+})();
+</script>
+<style id="liLayout">@media screen{
+html body #view-orders #liveInvoiceCard .li-fields-grid .li-line{display:grid !important;gap:5px;width:100%}
+html body #view-orders #liveInvoiceCard .li-fields-grid .li-a{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body #view-orders #liveInvoiceCard .li-fields-grid .li-b{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+html body #view-orders #liveInvoiceCard .li-fields-grid .li-line .li-input{width:100% !important;min-width:0 !important;grid-column:auto !important;padding-inline:6px;font-size:12px}
+}</style>
+<script>
+// a leftover shop name must not stay on a delivery order
+setTimeout(()=>{const n=document.getElementById('coName');if(!bnShop&&n&&n.value==='زبون المحل'){n.value='';renderLiveInvoiceCard();}},0);
+(()=>{
+const KEYS=['products','addons','pieces','customers','zones','settings'];
+const LOCAL=/print|paper|device|theme|rawbt|width/i;   // per-phone settings stay on the phone
+const BASE='bn_sync_base';
+let base={},unsubs=[],db=null,ready={},timer;
+try{base=JSON.parse(localStorage.getItem(BASE)||'{}');}catch(e){}
+const idOf=x=>String(x&&typeof x==='object'?(x.id??x.phone??x.name??JSON.stringify(x)):x);
+function toMap(k){const v=state[k],m={};if(!v)return m;
+  if(Array.isArray(v))v.forEach(x=>m[idOf(x)]=JSON.stringify(x));
+  else Object.keys(v).forEach(f=>{if(k!=='settings'||!LOCAL.test(f))m[f]=JSON.stringify(v[f]);});return m;}
+const ref=(k,id)=>db.collection('shared').doc(k).collection('items').doc(encodeURIComponent(id).replace(/\./g,'%2E'));
+const keep=()=>{try{localStorage.setItem(BASE,JSON.stringify(base));}catch(e){}};
+function fail(e){console.warn(e);showToast(e&&e.code==='permission-denied'?'مزامنة البيانات: انشر قواعد Firebase الجديدة':'تعذرت مزامنة البيانات');}
+function push(){if(!db||isWorker())return;
+  KEYS.forEach(k=>{if(!ready[k])return;const now=toMap(k),old=base[k]||{};
+    Object.keys(now).forEach(id=>{if(now[id]!==old[id])ref(k,id).set({id,j:now[id]}).catch(fail);});
+    Object.keys(old).forEach(id=>{if(!(id in now))ref(k,id).delete().catch(fail);});
+    base[k]=now;});keep();}
+function apply(k,remote){
+  const local=toMap(k),old=base[k],w=isWorker(),out={};
+  new Set([...Object.keys(local),...Object.keys(remote)]).forEach(id=>{
+    // first sync: the cloud wins; later: keep what was changed on this phone
+    const mine=!w&&(old?local[id]!==old[id]:!(id in remote));
+    const v=mine?local[id]:remote[id];if(v!==undefined)out[id]=v;});
+  const cur=state[k];
+  if(Array.isArray(cur)||(!cur&&k!=='settings'&&k!=='zones')){
+    const order=(cur||[]).map(idOf);
+    state[k]=[...order.filter(id=>id in out),...Object.keys(out).filter(id=>!order.includes(id))].map(id=>JSON.parse(out[id]));
+  }else{const o={...(cur||{})};Object.keys(local).forEach(f=>{if(!(f in out))delete o[f];});Object.keys(out).forEach(f=>o[f]=JSON.parse(out[f]));state[k]=o;}
+  base[k]=remote;ready[k]=true;keep();save0();push();
+  clearTimeout(timer);timer=setTimeout(()=>{['renderOrders','renderInventory','renderCustomers'].forEach(f=>{try{window[f]&&window[f]();}catch(e){}});},300);
+}
+const save0=window.saveState;
+window.saveState=function(){const r=save0.apply(this,arguments);setTimeout(push,400);return r;};
+window.startDataSync=function(){
+  if(!_cloudDb||db===_cloudDb)return;db=_cloudDb;unsubs.forEach(u=>u());unsubs=[];ready={};
+  KEYS.forEach(k=>unsubs.push(db.collection('shared').doc(k).collection('items').onSnapshot({includeMetadataChanges:true},snap=>{
+    if(snap.metadata.fromCache||snap.metadata.hasPendingWrites||!getCloudConfig().enabled)return;
+    const m={};snap.forEach(d=>{const x=d.data();m[x.id]=x.j;});apply(k,m);},fail)));
+};
+window.startDataSync();
+})();
 </script>
 </body>
 </html>
